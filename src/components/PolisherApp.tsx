@@ -68,6 +68,7 @@ export default function PolisherApp() {
   const abortControllerRef = useRef<AbortController | null>(null);
   const isLiveEnabledRef = useRef(isLiveEnabled);
   isLiveEnabledRef.current = isLiveEnabled;
+  const effectiveLevel = getEffectiveLevel(level);
 
   useEffect(() => {
     const storedApiKey = localStorage.getItem(API_KEY_STORAGE_KEY)?.trim() ?? '';
@@ -126,7 +127,7 @@ export default function PolisherApp() {
         clearTimeout(debounceTimerRef.current);
       }
     };
-  }, [inputText]);
+  }, [inputText, effectiveLevel, isFlowEnabled]);
 
   useEffect(() => {
     if (!isLiveEnabled && debounceTimerRef.current) {
@@ -149,7 +150,6 @@ export default function PolisherApp() {
     };
   }, []);
 
-  const effectiveLevel = getEffectiveLevel(level);
   const currentLevel = POLISHING_LEVELS[effectiveLevel];
   const isInteractionBlocked = isSetupModalOpen || (isLoading && !isLiveEnabled);
 
